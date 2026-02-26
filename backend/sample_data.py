@@ -55,6 +55,13 @@ def generate_aminoglycoside_data():
     concs = np.maximum(concs, 0.01)
     return {
         "name": "Aminoglycoside IV",
+        "description": "IV bolus of an aminoglycoside antibiotic (500 mg). Two-compartment model with rapid distribution and slower elimination phases.",
+        "dose": 500.0,
+        "route": "iv",
+        "times": times.tolist(),
+        "concentrations": np.round(concs, 2).tolist(),
+        "units": {"time": "hours", "concentration": "mg/L"},
+    }
 
 
 def generate_population_theophylline_data():
