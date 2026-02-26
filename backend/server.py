@@ -332,6 +332,17 @@ async def system_info():
     return {"torch_available": TORCH_AVAILABLE, "sample_datasets": list(SAMPLE_DATASETS.keys())}
 
 
+@api_router.get("/projects/{project_id}/fda-report")
+async def get_fda_report(project_id: str, user=Depends(get_current_user)):
+    project = await db.projects.find_one({"id": project_id, "user_id": user["id"]}, {"_id": 0})
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    if not project.get("results"):
+        raise HTTPException(status_code=400, detail="No results available. Run fitting first.")
+    report = generate_fda_report(project, project["results"])
+    return report
+
+
 @api_router.get("/")
 async def root():
     return {"message": "DeepPK API", "version": "1.0.0", "torch_available": TORCH_AVAILABLE}
