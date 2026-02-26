@@ -1,7 +1,7 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { ResponsiveContainer, ComposedChart, Area, Line, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const MODEL_COLORS = { "1-Compartment": "#EC4899", "2-Compartment": "#F59E0B", "3-Compartment": "#10B981", "Neural ODE": "#6366F1" };
 
@@ -11,13 +11,15 @@ export default function VPCChart({ project }) {
   const vpc = results?.vpc;
   const modelNames = vpc ? Object.keys(vpc) : [];
 
-  // Sync selected model when vpc data changes
-  if (selectedModel === "" && modelNames.length > 0) {
-    setSelectedModel(modelNames[0]);
-  }
+  useEffect(() => {
+    if (modelNames.length > 0 && !modelNames.includes(selectedModel)) {
+      setSelectedModel(modelNames[0]);
+    }
+  }, [vpc]);
 
   if (!vpc || modelNames.length === 0) return null;
-  const vpcData = vpc[selectedModel || modelNames[0]];
+  const active = selectedModel || modelNames[0];
+  const vpcData = vpc[active];
   if (!vpcData) return null;
 
   const chartData = vpcData.times.map((t, i) => ({
