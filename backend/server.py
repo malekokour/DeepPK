@@ -192,6 +192,8 @@ async def upload_csv(project_id: str, file: UploadFile = File(...), user=Depends
             col_map["concentration"] = col
         elif lower in ["dose", "amt", "amount"]:
             col_map["dose"] = col
+        elif lower in ["subject", "id", "subject_id", "subj", "sid", "patient", "patient_id"]:
+            col_map["subject"] = col
 
     if "time" not in col_map or "concentration" not in col_map:
         raise HTTPException(
