@@ -34,7 +34,7 @@ export default function VPCChart({ project }) {
   }));
 
   const obsData = results.data.times.map((t, i) => ({ time: t, observed: results.data.concentrations[i] }));
-  const color = MODEL_COLORS[selectedModel] || "#6366F1";
+  const color = MODEL_COLORS[active] || "#6366F1";
 
   return (
     <Card>
@@ -42,7 +42,7 @@ export default function VPCChart({ project }) {
         <div className="flex items-center justify-between">
           <CardTitle className="text-sm">Visual Predictive Check (VPC)</CardTitle>
           {modelNames.length > 1 && (
-            <Select value={selectedModel} onValueChange={setSelectedModel}>
+            <Select value={active} onValueChange={setSelectedModel}>
               <SelectTrigger className="w-48" data-testid="vpc-model-select">
                 <SelectValue />
               </SelectTrigger>
