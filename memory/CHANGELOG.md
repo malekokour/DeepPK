@@ -1,5 +1,11 @@
 # DeepPK Changelog
 
+## V2.0.1 - Feb 26, 2026 (Bug Fix)
+- Fixed "t must be strictly increasing or decreasing" error in Neural ODE fitting
+  - Root cause: population/multi-subject data has duplicate time points, torchdiffeq requires strictly monotonic times
+  - Fix: Sort and deduplicate times for ODE solver, use index mapping to map predictions back to observations
+  - Verified with population theophylline (12 subjects, 108 points) and single-subject data
+
 ## V2.0 - Feb 26, 2026
 ### V2 Features Completed
 - Hybrid Neural ODE model: 2-phase training (mechanistic params → full hybrid model), 2 restarts, adaptive ODE solver
