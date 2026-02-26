@@ -215,6 +215,15 @@ async def upload_csv(project_id: str, file: UploadFile = File(...), user=Depends
         "raw_preview": df.head(20).fillna("").to_dict(orient="records"),
     }
 
+    # Multi-subject support
+    subject_ids = None
+    n_subjects = 1
+    if "subject" in col_map:
+        subject_ids = df[col_map["subject"]].dropna().tolist()
+        n_subjects = len(set(subject_ids))
+        data["subject_ids"] = [str(s) for s in subject_ids]
+        data["n_subjects"] = n_subjects
+
     await db.projects.update_one(
         {"id": project_id},
         {"$set": {"data": data, "data_source": "upload", "dose": dose, "status": "data_loaded", "updated_at": datetime.now(timezone.utc).isoformat()}},
