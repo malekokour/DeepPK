@@ -66,7 +66,7 @@ class FitConfigInput(BaseModel):
     dose: Optional[float] = None
     route: str = "iv"
     models: List[str] = ["1-compartment", "2-compartment", "neural_ode"]
-    neural_ode_epochs: int = 500
+    neural_ode_epochs: int = 400
     neural_ode_lr: float = 0.01
     neural_ode_hidden: int = 32
 

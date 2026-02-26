@@ -154,7 +154,7 @@ function ConfigureTab({ project, onFit, fitting }) {
                 <div className="space-y-2"><Label className="text-xs">Training Epochs</Label><Input type="number" value={epochs} onChange={(e) => setEpochs(parseInt(e.target.value) || 400)} data-testid="epochs-input" /></div>
                 <div className="space-y-2"><Label className="text-xs">Restarts</Label><Input type="number" value={3} disabled /></div>
               </div>
-              <p className="text-xs text-muted-foreground mt-3">Two-phase training: Phase 1 fits mechanistic parameters, Phase 2 enables neural augmentation. 3 random restarts to avoid local optima.</p>
+              <p className="text-xs text-muted-foreground mt-3">Two-phase training: Phase 1 fits mechanistic parameters, Phase 2 enables neural augmentation. 2 random restarts to avoid local optima.</p>
             </CardContent>
           )}
         </Card>
