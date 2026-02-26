@@ -91,14 +91,6 @@ def generate_population_theophylline_data():
         "units": {"time": "hours", "concentration": "mg/L"},
     }
 
-        "description": "IV bolus of an aminoglycoside antibiotic (500 mg). Two-compartment model with rapid distribution and slower elimination phases.",
-        "dose": 500.0,
-        "route": "iv",
-        "times": times.tolist(),
-        "concentrations": np.round(concs, 2).tolist(),
-        "units": {"time": "hours", "concentration": "mg/L"},
-    }
-
 
 SAMPLE_DATASETS = {
     "theophylline": generate_theophylline_data,
