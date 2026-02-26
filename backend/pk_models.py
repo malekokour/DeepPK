@@ -217,7 +217,7 @@ def _ode_solve(model, y0, t, method="dopri5"):
             return odeint(model, y0, t, method="euler", options={"step_size": 0.002})
 
 
-def fit_neural_ode(times_np, concs_np, dose=100.0, route="iv", epochs=600, hidden_dim=64, n_restarts=3):
+def fit_neural_ode(times_np, concs_np, dose=100.0, route="iv", epochs=400, hidden_dim=32, n_restarts=2):
     if not TORCH_AVAILABLE:
         return {"model_name": "Neural ODE", "type": "neural_ode", "success": False, "error": "PyTorch not available"}
     try:
@@ -407,7 +407,7 @@ def generate_vpc_data(results, n_sim=200):
 # Main Orchestrator
 # ===========================================
 
-def fit_all_models(times_list, concs_list, dose=None, route="iv", models_to_fit=None, neural_ode_epochs=600, neural_ode_hidden=64):
+def fit_all_models(times_list, concs_list, dose=None, route="iv", models_to_fit=None, neural_ode_epochs=400, neural_ode_hidden=32):
     times = np.array(times_list, dtype=float)
     concs = np.array(concs_list, dtype=float)
     if dose is None:
