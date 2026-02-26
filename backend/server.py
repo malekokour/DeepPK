@@ -19,6 +19,7 @@ import numpy as np
 from auth import hash_password, verify_password, create_token, verify_token
 from sample_data import get_sample_dataset, SAMPLE_DATASETS
 from pk_models import fit_all_models, TORCH_AVAILABLE
+from fda_report import generate_fda_report
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
