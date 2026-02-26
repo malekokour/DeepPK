@@ -6,13 +6,18 @@ import { useState } from "react";
 const MODEL_COLORS = { "1-Compartment": "#EC4899", "2-Compartment": "#F59E0B", "3-Compartment": "#10B981", "Neural ODE": "#6366F1" };
 
 export default function VPCChart({ project }) {
+  const [selectedModel, setSelectedModel] = useState("");
   const results = project?.results;
   const vpc = results?.vpc;
-  if (!vpc || Object.keys(vpc).length === 0) return null;
+  const modelNames = vpc ? Object.keys(vpc) : [];
 
-  const modelNames = Object.keys(vpc);
-  const [selectedModel, setSelectedModel] = useState(modelNames[0]);
-  const vpcData = vpc[selectedModel];
+  // Sync selected model when vpc data changes
+  if (selectedModel === "" && modelNames.length > 0) {
+    setSelectedModel(modelNames[0]);
+  }
+
+  if (!vpc || modelNames.length === 0) return null;
+  const vpcData = vpc[selectedModel || modelNames[0]];
   if (!vpcData) return null;
 
   const chartData = vpcData.times.map((t, i) => ({
