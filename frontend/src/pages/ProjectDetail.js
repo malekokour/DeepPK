@@ -101,7 +101,7 @@ function ConfigureTab({ project, onFit, fitting }) {
   const [route, setRoute] = useState(project?.route || "iv");
   const [dose, setDose] = useState(project?.dose?.toString() || "100");
   const [models, setModels] = useState(["1-compartment", "2-compartment", "neural_ode"]);
-  const [epochs, setEpochs] = useState(600);
+  const [epochs, setEpochs] = useState(400);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const toggleModel = (m) => setModels((prev) => prev.includes(m) ? prev.filter((x) => x !== m) : [...prev, m]);
 
@@ -151,7 +151,7 @@ function ConfigureTab({ project, onFit, fitting }) {
           {showAdvanced && (
             <CardContent>
               <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2"><Label className="text-xs">Training Epochs</Label><Input type="number" value={epochs} onChange={(e) => setEpochs(parseInt(e.target.value) || 600)} data-testid="epochs-input" /></div>
+                <div className="space-y-2"><Label className="text-xs">Training Epochs</Label><Input type="number" value={epochs} onChange={(e) => setEpochs(parseInt(e.target.value) || 400)} data-testid="epochs-input" /></div>
                 <div className="space-y-2"><Label className="text-xs">Restarts</Label><Input type="number" value={3} disabled /></div>
               </div>
               <p className="text-xs text-muted-foreground mt-3">Two-phase training: Phase 1 fits mechanistic parameters, Phase 2 enables neural augmentation. 3 random restarts to avoid local optima.</p>
@@ -160,7 +160,7 @@ function ConfigureTab({ project, onFit, fitting }) {
         </Card>
       )}
       <div className="flex justify-end">
-        <Button onClick={() => onFit({ route, dose: parseFloat(dose), models, neural_ode_epochs: epochs, neural_ode_lr: 0.01, neural_ode_hidden: 64 })} disabled={fitting || !project?.data} size="lg" data-testid="fit-models-button">
+        <Button onClick={() => onFit({ route, dose: parseFloat(dose), models, neural_ode_epochs: epochs, neural_ode_lr: 0.01, neural_ode_hidden: 32 })} disabled={fitting || !project?.data} size="lg" data-testid="fit-models-button">
           {fitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Fitting Models...</> : <><Play className="mr-2 h-4 w-4" />Run Model Fitting</>}
         </Button>
       </div>
