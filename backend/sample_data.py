@@ -55,6 +55,35 @@ def generate_aminoglycoside_data():
     concs = np.maximum(concs, 0.01)
     return {
         "name": "Aminoglycoside IV",
+
+
+def generate_population_theophylline_data():
+    np.random.seed(789)
+    n_subjects = 12
+    dose = 320.0
+    pop_V, pop_ka, pop_ke = 32.0, 1.5, 0.08
+    all_times, all_concs, all_ids = [], [], []
+    obs_times = np.array([0.25, 0.5, 1.0, 2.0, 4.0, 6.0, 8.0, 12.0, 24.0])
+    for subj in range(1, n_subjects + 1):
+        V_i = pop_V * np.exp(np.random.normal(0, 0.3))
+        ka_i = pop_ka * np.exp(np.random.normal(0, 0.4))
+        ke_i = pop_ke * np.exp(np.random.normal(0, 0.25))
+        true_c = (dose * ka_i) / (V_i * (ka_i - ke_i)) * (np.exp(-ke_i * obs_times) - np.exp(-ka_i * obs_times))
+        concs = true_c * np.random.lognormal(0, 0.12, len(obs_times))
+        concs = np.maximum(concs, 0.01)
+        for t, c in zip(obs_times, concs):
+            all_times.append(round(float(t), 2))
+            all_concs.append(round(float(c), 2))
+            all_ids.append(subj)
+    return {
+        "name": "Population Theophylline (12 subjects)",
+        "description": "Population PK: 12 subjects receiving oral theophylline 320 mg. Shows inter-individual variability.",
+        "dose": dose, "route": "oral",
+        "times": all_times, "concentrations": all_concs,
+        "subject_ids": all_ids, "n_subjects": n_subjects,
+        "units": {"time": "hours", "concentration": "mg/L"},
+    }
+
         "description": "IV bolus of an aminoglycoside antibiotic (500 mg). Two-compartment model with rapid distribution and slower elimination phases.",
         "dose": 500.0,
         "route": "iv",
