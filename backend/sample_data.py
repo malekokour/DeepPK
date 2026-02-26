@@ -68,6 +68,7 @@ SAMPLE_DATASETS = {
     "theophylline": generate_theophylline_data,
     "warfarin": generate_warfarin_data,
     "aminoglycoside": generate_aminoglycoside_data,
+    "population_theophylline": generate_population_theophylline_data,
 }
 
 
