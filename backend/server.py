@@ -288,7 +288,7 @@ def run_fitting_bg(project_id, times, concs, dose, route, models_to_fit, epochs,
             {"id": project_id},
             {"$set": {"status": "fitting", "updated_at": datetime.now(timezone.utc).isoformat()}},
         )
-        results = fit_all_models(times, concs, dose, route, models_to_fit)
+        results = fit_all_models(times, concs, dose, route, models_to_fit, epochs, hidden)
         sync_db.projects.update_one(
             {"id": project_id},
             {"$set": {"status": "completed", "results": results, "error": None, "updated_at": datetime.now(timezone.utc).isoformat()}},

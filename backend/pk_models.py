@@ -407,7 +407,7 @@ def generate_vpc_data(results, n_sim=200):
 # Main Orchestrator
 # ===========================================
 
-def fit_all_models(times_list, concs_list, dose=None, route="iv", models_to_fit=None):
+def fit_all_models(times_list, concs_list, dose=None, route="iv", models_to_fit=None, neural_ode_epochs=600, neural_ode_hidden=64):
     times = np.array(times_list, dtype=float)
     concs = np.array(concs_list, dtype=float)
     if dose is None:
@@ -449,7 +449,7 @@ def fit_all_models(times_list, concs_list, dose=None, route="iv", models_to_fit=
         results["models"].append(r)
 
     if "neural_ode" in models_to_fit:
-        r = fit_neural_ode(times, concs, dose=dose, route=route)
+        r = fit_neural_ode(times, concs, dose=dose, route=route, epochs=neural_ode_epochs, hidden_dim=neural_ode_hidden)
         results["models"].append(r)
 
     successful = [m for m in results["models"] if m.get("success")]
