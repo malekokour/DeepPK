@@ -322,7 +322,7 @@ def fit_neural_ode(times_np, concs_np, dose=100.0, route="iv", epochs=400, hidde
             if best_ep_loss < best_loss:
                 best_loss = best_ep_loss
                 best_model = model
-                best_extras = {"losses": losses, "y0": y0.clone(), "t_norm": t_norm.clone(), "need_zero": need_zero}
+                best_extras = {"losses": losses, "y0": y0.clone(), "t_norm": t_norm.clone(), "obs_inv": obs_inv.clone()}
 
         if best_model is None:
             return {"model_name": "Neural ODE", "type": "neural_ode", "success": False, "error": "All restarts failed"}
@@ -330,7 +330,7 @@ def fit_neural_ode(times_np, concs_np, dose=100.0, route="iv", epochs=400, hidde
         model = best_model
         y0 = best_extras["y0"]
         t_norm = best_extras["t_norm"]
-        need_zero = best_extras["need_zero"]
+        obs_inv = best_extras["obs_inv"]
 
         with torch.no_grad():
             # Fine grid predictions (full model)
@@ -339,11 +339,10 @@ def fit_neural_ode(times_np, concs_np, dose=100.0, route="iv", epochs=400, hidde
             pred_fine_c = (pred_fine[:, 0, 1] if route == "oral" else pred_fine[:, 0, 0]).numpy() * c_max
             t_fine_actual = t_fine.numpy() * t_max
 
-            # Observed-time predictions
+            # Observed-time predictions (map from unique ODE times to each observation)
             pred_obs = _ode_solve(model, y0, t_norm)
-            pred_obs_c = (pred_obs[:, 0, 1] if route == "oral" else pred_obs[:, 0, 0]).numpy() * c_max
-            if need_zero:
-                pred_obs_c = pred_obs_c[1:]
+            pred_obs_c_unique = (pred_obs[:, 0, 1] if route == "oral" else pred_obs[:, 0, 0]).numpy() * c_max
+            pred_obs_c = pred_obs_c_unique[obs_inv.numpy()]
 
             # Mechanistic-only predictions for decomposition
             class MechWrapper(nn.Module):
