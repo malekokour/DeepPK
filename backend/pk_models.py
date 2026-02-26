@@ -282,9 +282,8 @@ def fit_neural_ode(times_np, concs_np, dose=100.0, route="iv", epochs=400, hidde
             for ep in range(phase1_ep):
                 opt1.zero_grad()
                 pred = _ode_solve(model, y0, t_norm)
-                pred_c = pred[:, 0, 1] if route == "oral" else pred[:, 0, 0]
-                if need_zero:
-                    pred_c = pred_c[1:]
+                pred_c_all = pred[:, 0, 1] if route == "oral" else pred[:, 0, 0]
+                pred_c = pred_c_all[obs_inv]
                 loss = torch.mean((pred_c - c_target) ** 2)
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(pk_params, 5.0)
