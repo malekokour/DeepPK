@@ -221,6 +221,11 @@ def fit_neural_ode(times_np, concs_np, dose=100.0, route="iv", epochs=400, hidde
     if not TORCH_AVAILABLE:
         return {"model_name": "Neural ODE", "type": "neural_ode", "success": False, "error": "PyTorch not available"}
     try:
+        # Sort by time first
+        sort_idx = np.argsort(times_np)
+        times_np = times_np[sort_idx]
+        concs_np = concs_np[sort_idx]
+
         t_max = float(times_np.max())
         c_max = float(concs_np.max())
         if c_max < 1e-10:
@@ -229,7 +234,13 @@ def fit_neural_ode(times_np, concs_np, dose=100.0, route="iv", epochs=400, hidde
         # Prepare normalized time (include t=0 for oral)
         need_zero = route == "oral" and times_np[0] > 0.01
         raw_times = np.concatenate([[0.0], times_np]) if need_zero else times_np.copy()
-        t_norm = torch.tensor(raw_times / t_max, dtype=torch.float32)
+
+        # ODE solver requires strictly increasing times — deduplicate
+        unique_times, inv_idx = np.unique(raw_times, return_inverse=True)
+        t_norm = torch.tensor(unique_times / t_max, dtype=torch.float32)
+        # inv_idx maps each element in raw_times to its position in unique_times
+        # Observations start after the prepended zero (if any)
+        obs_inv = torch.tensor(inv_idx[1:] if need_zero else inv_idx, dtype=torch.long)
         c_target = torch.tensor(concs_np / c_max, dtype=torch.float32)
 
         # Initial condition (normalized)
