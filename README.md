@@ -6,7 +6,7 @@ A modern web application for pharmacokinetic (PK) modeling that combines classic
 
 ## What It Does
 
-Upload concentration-time data, auto-fit multiple PK models (classical + Neural ODE), compare side-by-side with automated diagnostics, and generate FDA-aligned credibility reports — all from a single dashboard.
+Upload concentration-time data, auto-fit multiple PK models (classical + Neural ODE), compare side-by-side with automated diagnostics, and generate FDA-aligned credibility reports — all from a single dashboard. 
 
 ### Key Features
 
