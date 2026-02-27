@@ -58,3 +58,7 @@ htmlcov/
 *.tmp
 frontend/node_modules/.cache/default-development/8.pack
 frontend/node_modules/.cache/default-development/3.pack
+-e 
+# Environment files
+*.env
+*.env.*
