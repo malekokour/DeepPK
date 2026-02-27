@@ -1,7 +1,11 @@
 import jwt
 import bcrypt
 from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from dotenv import load_dotenv
 import os
+
+load_dotenv(Path(__file__).parent / ".env")
 
 SECRET_KEY = os.environ.get("JWT_SECRET")
 if not SECRET_KEY:
